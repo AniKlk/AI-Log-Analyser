@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "fd4e896b-ad44-4246-a398-0179d751651c",
+  "packageName": "com.example.teams.loganalysis",
+  "developer": {
+    "name": "Aniruddha Kulkarni",
+    "websiteUrl": "https://dev.teams.microsoft.com/apps/fd4e896b-ad44-4246-a398-0179d751651c/dashboard",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "Log Analysis Bot",
+    "full": "CIL Log Analysis Bot"
+  },
+  "description": {
+    "short": "Analyze exam logs for time loss and errors",
+    "full": "Upload or paste CIL logs. Bot calculates pause/resume timer time-loss and reports errors."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#1F7A8C",
+  "bots": [
+    {
+      "botId": "fd4e896b-ad44-4246-a398-0179d751651c",
+      "scopes": [
+        "personal",
+        "team"
+      ],
+      "supportsFiles": true,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": [
+            "personal",
+            "team"
+          ],
+          "commands": [
+            {
+              "title": "help",
+              "description": "How to use the log analysis bot"
+            },
+            {
+              "title": "analyze",
+              "description": "Paste logs after this command to analyze"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "validDomains": [
+    "token.botframework.com"
+  ],
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ]
+}

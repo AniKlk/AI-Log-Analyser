@@ -1,0 +1,19 @@
+{
+  "name": "slack-log-analysis-bot",
+  "version": "1.0.0",
+  "description": "Slack bot for CIL log analysis",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "check": "node --check src/index.js && node --check src/slackBot.js && node --check src/logAnalyzer.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@slack/bolt": "^4.2.0",
+    "dotenv": "^16.5.0",
+    "xlsx": "^0.18.5"
+  }
+}

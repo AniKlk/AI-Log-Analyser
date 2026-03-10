@@ -1,0 +1,20 @@
+{
+  "name": "teams-log-analysis-bot",
+  "version": "1.0.0",
+  "description": "Microsoft Teams bot for log analysis and time-loss detection",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "check": "node --check src/index.js && node --check src/logAnalysisBot.js && node --check src/logAnalyzer.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "botbuilder": "^4.23.3",
+    "dotenv": "^16.5.0",
+    "restify": "^8.0.0",
+    "xlsx": "^0.18.5"
+  }
+}
