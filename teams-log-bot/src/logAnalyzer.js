@@ -1,6 +1,7 @@
 const XLSX = require('xlsx');
 
 const TIMESTAMP_PATTERNS = [
+  \/Date\(\d+\)\/, 
   /\b\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?\b/,
   /\b\d{2}[/-]\d{2}[/-]\d{4}[ T]\d{2}:\d{2}:\d{2}\b/,
   /\b\d{2}:\d{2}:\d{2}\b/

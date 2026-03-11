@@ -1,6 +1,7 @@
 const XLSX = require('xlsx');
 
 const TIMESTAMP_PATTERNS = [
+  /\/Date\(\d+\)\//,
   /\b\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?\b/,
   /\b\d{2}[/-]\d{2}[/-]\d{4}[ T]\d{2}:\d{2}:\d{2}\b/,
   /\b\d{2}:\d{2}:\d{2}\b/
@@ -14,10 +15,22 @@ function cleanDataTag(value) {
 function parseDateCandidate(raw, fallbackDate) {
   if (!raw) return null;
 
-  const direct = new Date(raw);
+  const str = String(raw).trim();
+
+  // Supports /Date(1234567890)/ style timestamps from some JSON sources.
+  const msMatch = str.match(/\/Date\((\d+)\)\//);
+  if (msMatch) {
+    const ms = Number(msMatch[1]);
+    if (!Number.isNaN(ms)) {
+      const d = new Date(ms);
+      if (!Number.isNaN(d.getTime())) return d;
+    }
+  }
+
+  const direct = new Date(str);
   if (!Number.isNaN(direct.getTime())) return direct;
 
-  const timeOnly = raw.match(/^(\d{2}):(\d{2}):(\d{2})$/);
+  const timeOnly = str.match(/^(\d{2}):(\d{2}):(\d{2})$/);
   if (timeOnly && fallbackDate) {
     const date = new Date(fallbackDate);
     date.setHours(Number(timeOnly[1]), Number(timeOnly[2]), Number(timeOnly[3]), 0);
